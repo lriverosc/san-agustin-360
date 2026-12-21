@@ -1,0 +1,52 @@
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:#0e1113;color:#f4f6f7;font:14px/1.45 'Segoe UI',system-ui,sans-serif}#view{position:fixed;inset:0}
+header,aside,#bearing,#notice{position:fixed;z-index:5;background:#121517f2;box-shadow:0 2px 10px #0004;border:1px solid #ffffff1f;border-radius:6px;padding:9px}
+header{display:flex;flex-wrap:wrap;gap:5px;align-items:center;left:calc(var(--nc-marca-ancho,0px) + 28px);top:12px;max-width:calc(100% - var(--nc-marca-ancho,0px) - 128px)}b{padding:6px 10px;letter-spacing:1px}em,a{color:#00c3b7;font-style:normal}
+button,select,input,textarea{border:1px solid #474e53;background:#1c2023;color:inherit;padding:8px;border-radius:4px;font:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button.active{background:#00857d;border-color:#00a89d}button:disabled{opacity:.45}select{max-width:min(210px,100%)}#bearing{left:14px;bottom:55px;pointer-events:none;font-variant-numeric:tabular-nums}
+#notice{bottom:103px;left:14px;max-width:min(420px,86vw);color:#7fe0d8}#notice:empty{display:none}
+aside{right:12px;top:96px;max-height:calc(100% - 160px);width:min(360px,94vw);overflow:auto;padding:18px;z-index:8}aside h2{font-size:18px;margin:4px 35px 16px 0}#close{float:right;padding:2px 10px;font-size:19px}label{display:block;margin:10px 0}label input:not([type=checkbox]),label select,textarea{display:block;width:100%;max-width:100%}aside button{margin:3px}aside img{width:100%}aside p{overflow-wrap:anywhere;white-space:pre-wrap}aside small{display:block;color:#b8bfc3}input[type=color]{height:42px}hr{border:0;border-top:1px solid #3a4145}input[type=range]{accent-color:#00a89d}#panel a{display:block;margin:8px 0}
+@media(max-width:720px){header{top:calc(max(var(--nc-marca-alto,0px),62px) + 14px);left:5px;padding:4px;max-width:calc(100% - 10px)}header b{display:none}header button,header select{font-size:12px;padding:7px 5px;max-width:42vw}#bearing{font-size:12px}}
+
+.pin{background:#121517ee;border:2px solid;border-radius:4px;padding:5px 8px;font:bold 16px system-ui;display:inline-block;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){aside{top:auto;bottom:45px;max-height:46vh;right:3vw}#bearing{max-width:calc(100% - max(84px,24vw) - 34px)}#notice{z-index:10;bottom:48px;pointer-events:none}}
+
+/* Entorno: calles con línea guía e hitos con icono, al estilo de un masterplan aéreo */
+.nc-via{display:flex;flex-direction:column;align-items:center;cursor:pointer;pointer-events:auto}
+.nc-via span{background:#1d2124e8;color:#fff;border:1px solid #ffffff90;padding:5px 12px;font:700 16px/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;white-space:nowrap;box-shadow:0 1px 4px #0006}
+.nc-via i{display:block;width:2px;height:var(--stem,34px);background:#ffffffd0;position:relative}
+.nc-via i::after{content:'';position:absolute;left:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;background:#fff}
+.nc-poi{display:flex;flex-direction:column;align-items:center;cursor:pointer;filter:drop-shadow(0 2px 3px #0008)}
+.nc-poi b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#2f3438;border:2px solid #fff;padding:0;letter-spacing:0}
+.nc-poi::after{content:'';width:0;height:0;border:6px solid transparent;border-top:8px solid #fff;margin-top:-1px}
+.nc-py b{width:46px;height:46px;background:#00857d;color:#fff;font:700 15px 'Segoe UI',system-ui,sans-serif;white-space:nowrap}
+.nc-py span{background:#00857d;color:#fff;border:1px solid #ffffffb0;padding:5px 12px;margin-bottom:5px;font:700 16px/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.nc-dest span{background:#121517;color:#fff;border:2px solid #00c3b7;padding:4px 11px;margin-bottom:5px;font:700 15px/1.25 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.nc-dest b{background:#121517}
+/* Hito con nombre: jerarquía menor que calles y proyectos (texto en tipo oración, 13 px, gris). */
+.nc-hito span{background:#2f3438e6;color:#fff;border:1px solid #ffffff60;padding:2px 8px;margin-bottom:4px;font:700 13px/1.25 'Segoe UI',system-ui,sans-serif;white-space:nowrap}
+.nc-poi:hover b{transform:scale(1.12)}
+.nc-list{margin:0 0 8px 22px}.nc-list div{display:flex;align-items:center;gap:4px}.nc-list button{text-align:left;padding:4px 8px;font-size:13px}
+#osm{position:fixed;right:8px;bottom:6px;z-index:4;font:11px system-ui;color:#fff;background:#0008;padding:1px 6px;border-radius:4px;pointer-events:none}
+
+/* Entrega estática: identidad BRAESS, sin el distintivo del software */
+html[data-static] header>b{display:none}
+
+/* Barra de herramientas de rótulos (v1.0.2): vertical, plegable, a la izquierda del visor y dentro de su contenedor (pantalla completa). */
+.nc-herr{position:absolute;z-index:35;left:max(14px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+ background:#121517eb;border:1px solid #ffffff24;border-radius:8px;padding:6px;box-shadow:0 2px 12px #0006;max-height:calc(100% - 140px);overflow:auto}
+.nc-herr-g{display:flex;flex-direction:column;gap:4px}.nc-herr hr{width:100%;margin:2px 0;border-top-color:#ffffff26}
+.nc-herr-b{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:6px;border-color:transparent;background:transparent;color:#e8eced}
+.nc-herr-b:hover{background:#ffffff14;border-color:#ffffff30}.nc-herr-b.active{background:#00857d;border-color:#00c3b7;color:#fff}
+.nc-herr-b:disabled{opacity:.35;cursor:default;background:transparent}
+.nc-herr-plegar svg{transition:transform .2s}.nc-herr.plegada .nc-herr-plegar svg{transform:rotate(180deg)}.nc-herr.plegada>:not(.nc-herr-plegar){display:none}
+.nc-herr-estado{font:600 10px/1.2 'Segoe UI',system-ui,sans-serif;color:#7fe0d8;text-align:center;max-width:44px}.nc-herr-estado.pendiente{color:#ffcf66}
+.nc-moviendo .psv-marker{cursor:move}
+.nc-catalogo{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+.nc-catalogo button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 3px;font-size:11px;line-height:1.2;margin:0}
+.nc-catalogo svg{width:26px;height:26px;padding:5px;border-radius:50%;background:#2f3438;border:1.5px solid #fff;box-sizing:content-box}
+.nc-catalogo button.active{background:#00857d;border-color:#00c3b7}
+.nc-props{border-top:1px solid #3a4145;margin-top:8px;padding-top:2px}
+/* Elemento seleccionado: contorno turquesa discontinuo (solo en edición; no se exporta). */
+.nc-sel span,.nc-sel b{outline:2px dashed #00c3b7;outline-offset:3px}
+@media(max-width:720px){.nc-herr{top:auto;bottom:96px;transform:none;left:6px;padding:4px;max-height:calc(100% - 200px)}.nc-herr-b{width:34px;height:34px}}
+/* El panel y los avisos viven dentro del contenedor del visor (v1.0.2): por encima de los rótulos de la esfera. */
+.psv-container aside{z-index:60}.psv-container #notice{z-index:58}

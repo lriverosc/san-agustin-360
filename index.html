@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" data-static><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>NeuralCore · Visor 360</title>
+<link rel="stylesheet" href="dist/photo-sphere-viewer.css">
+<link rel="stylesheet" href="dist/plugins/markers.css">
+<link rel="stylesheet" href="campo.css"><link rel="stylesheet" href="marca.css"></head>
+<body><main id="view"></main>
+<header><b>NC <em>360°</em></b><select id="project" aria-label="Panorámica"></select>
+<select id="scene" aria-label="Versión"></select><select id="resolution" aria-label="Resolución"></select>
+<button id="reset">Restablecer</button><button id="snap">Captura</button>
+<button id="info">Vista</button></header>
+<div id="bearing"></div><div id="notice" role="status">Preparando la esfera…</div>
+<aside hidden><button id="close" aria-label="Cerrar panel">×</button><div id="panel"></div></aside>
+<script>var regeneratorRuntime;</script>
+<script src="dist/fromcdn/three.min.js"></script><script src="dist/fromcdn/browser.js"></script>
+<script src="dist/fromcdn/photo-sphere-viewer.js"></script><script src="dist/fromcdn/equirectangular-tiles.js"></script>
+<script src="dist/plugins/markers.js"></script>
+<script src="datos.js"></script><script src="marca.js"></script><script src="capas.js"></script><script src="entorno.js"></script><script src="campo.js"></script></body></html>

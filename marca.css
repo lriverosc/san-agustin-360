@@ -1,0 +1,13 @@
+/* Distribución v1.0.1 (definitiva, 20-dic): marca BRAESS arriba a la IZQUIERDA y brújula de Norte arriba a la DERECHA,
+   ambas transparentes, fijas en pantalla y sin captar el puntero. Ancho de la marca = 1,25 × v1.0. marca.js publica
+   --nc-marca-ancho y --nc-marca-alto para que la barra del visor quede a la derecha de la marca sin taparla. */
+.nc-marca{position:absolute;z-index:40;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));
+ width:calc(clamp(120px,15vw,275px)*var(--nc-marca-escala,1));height:auto;opacity:.7;pointer-events:none;user-select:none;-webkit-user-drag:none;background:none;border:0;box-shadow:none}
+.nc-norte{position:absolute;z-index:40;right:max(24px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));
+ width:54px;height:54px;pointer-events:none;opacity:.92;filter:drop-shadow(0 1px 2px #000a);will-change:transform}
+.nc-norte-tipo{position:absolute;z-index:40;right:max(14px,env(safe-area-inset-right));width:74px;white-space:nowrap;top:calc(max(10px,env(safe-area-inset-top)) + 56px);
+ font:600 10px/1.2 'Segoe UI',system-ui,sans-serif;color:#fff;text-align:center;text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none;opacity:.92}
+@media(max-width:720px){
+ .nc-marca{left:max(8px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));width:calc(clamp(105px,30vw,175px)*var(--nc-marca-escala,1))}
+ .nc-norte{right:max(16px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:40px;height:40px}
+ .nc-norte-tipo{right:max(4px,env(safe-area-inset-right));width:auto;white-space:nowrap;top:calc(max(6px,env(safe-area-inset-top)) + 41px);font-size:9px}}
