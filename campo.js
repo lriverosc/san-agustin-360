@@ -163,7 +163,7 @@ async function boot(){
   message('Preparando las teselas de alta resolución (solo la primera vez) · '+Math.round((Date.now()-t)/1000)+' s');await new Promise(f=>setTimeout(f,2000))}}
  else data=window.NC_DATOS||await json('datos.json');
  doc=data.doc;
- document.title=data.nombre+' · NeuralCore 360';
+ document.title='San Agustín · Vista 360';
  for(const p of data.projects)$('project').add(new Option(p.nombre,p.id));
  if(live)$('project').value=pid;else $('project').disabled=true;
  $('project').onchange=()=>location.search='?c='+$('project').value;
