@@ -97,7 +97,8 @@ function entornoIcon(cat){
 // Texto de hito: nombre propio abreviado a 28 caracteres (mismo criterio en rotular.php).
 function entornoShort(name){const t=String(name||'').trim();return t.length>28?t.slice(0,27).trimEnd()+'…':t}
 // Propiedades editables (v1.0.2): escala 0,5–2,5, color de fondo #rrggbb y giro del rótulo de calle (−90…90°). Iguales en rotular.php.
-const entornoScale=it=>Math.min(2.5,Math.max(0.5,+it.escala||1));
+// Visor público: calles al 75 % e iconos de hitos al 80 % (proyectos y PY sin cambio).
+const entornoScale=it=>Math.min(2.5,Math.max(0.5,+it.escala||1))*(it.kind==="via"?.75:it.kind==="py"||it.destacado?1:.8);
 const entornoColor=it=>/^#[0-9a-f]{6}$/i.test(it.color||'')?it.color:null;
 const entornoTurn=it=>it.kind==='via'?Math.max(-90,Math.min(90,+it.giro||0)):0;
 let entornoSel=null;
