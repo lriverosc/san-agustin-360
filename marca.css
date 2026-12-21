@@ -11,3 +11,7 @@
  .nc-marca{left:max(8px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));width:calc(clamp(105px,30vw,175px)*var(--nc-marca-escala,1))}
  .nc-norte{right:max(16px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:40px;height:40px}
  .nc-norte-tipo{right:max(4px,env(safe-area-inset-right));width:auto;white-space:nowrap;top:calc(max(6px,env(safe-area-inset-top)) + 41px);font-size:9px}}
+
+/* Visor público: brújula al doble de tamaño y con más contraste. */
+.nc-norte{width:108px;height:108px;opacity:1;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 2px 5px #000c);background:radial-gradient(circle,#0e111380 0 46%,transparent 64%);border-radius:50%}
+@media(max-width:720px){.nc-norte{width:80px;height:80px}}

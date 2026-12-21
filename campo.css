@@ -53,10 +53,8 @@ html[data-static] header>b{display:none}
 
 /* Visor público limpio: sin barras ni datos técnicos; solo navegación, zoom y pantalla completa de PSV. */
 header,#bearing,#notice,.nc-norte-tipo,aside,.psv-tooltip,.psv-loader-container .psv-loader-text{display:none!important}
-.nc-norte{width:108px;height:108px;opacity:1;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 2px 5px #000c);background:radial-gradient(circle,#0e111380 0 46%,transparent 64%);border-radius:50%}
 .nc-via span{background:#14181bb8;border:1px solid #ffffff4d;font-weight:600;letter-spacing:.05em;padding:4px 11px;box-shadow:0 1px 3px #0004;text-shadow:0 1px 1px #0007}
 .nc-via i{width:1.5px;background:#ffffffa6}.nc-via i::after{width:6px;height:6px;left:-2.25px;bottom:-2px;background:#ffffffd9}
 .nc-poi{filter:drop-shadow(0 1px 2px #0007)}.nc-poi b{background:#2f3438d0;border-width:1.5px}
 .nc-hito span{background:#20252ab8;border-color:#ffffff40;font-weight:600}
 #osm{background:#0006;opacity:.85}
-@media(max-width:720px){.nc-norte{width:80px;height:80px}}
