@@ -111,7 +111,7 @@ function entornoHtml(it,stem,label){
  if(it.kind==='py')return '<div class="nc-poi nc-py'+sel+'" style="'+st+'">'+(it.name&&it.name!=='PY'?'<span'+bg+'>'+entornoEsc(it.name)+'</span>':'')+'<b'+bg+'>PY</b></div>';
  // Proyectos destacados (destacados.json): rótulo negro con borde turquesa siempre visible sobre el icono.
  if(it.destacado)return '<div class="nc-poi nc-dest'+sel+'" style="'+st+'"><span'+bg+'>'+entornoEsc(it.name)+'</span><b'+bg+'>'+entornoIcon(it.cat)+'</b></div>';
- return '<div class="nc-poi'+(label?' nc-hito':'')+sel+'" style="'+st+'">'+(label?'<span>'+entornoEsc(entornoShort(it.name))+'</span>':'')+'<b'+bg+'>'+entornoIcon(it.cat)+'</b></div>';
+ return '<div class="nc-poi nc-c-'+(ENTORNO_CATS[it.cat]?it.cat:'otros')+(label?' nc-hito':'')+sel+'" style="'+st+'">'+(label?'<span>'+entornoEsc(entornoShort(it.name))+'</span>':'')+'<b'+bg+'>'+entornoIcon(it.cat)+'</b></div>';
 }
 // Rotulación v1.0.1, idéntica en rotular.php (JPEG y capa editable). Jerarquía: PY → proyectos destacados → vías principales →
 // hitos → vías locales; a igual nivel, la más cercana. Ningún rótulo se superpone: una vía prueba líneas guía de 34 a 238 px y,
@@ -161,7 +161,7 @@ function entornoMarkers(){
 function entornoAttribution(){
  let a=document.getElementById('osm');
  const on=!!doc.entorno?.items?.some(i=>i.kind!=='py'&&i.lat!=null)&&!entornoOff;
- if(!a){a=el('div','© OpenStreetMap');a.id='osm';document.body.append(a)}
+ if(!a){a=el('div','© OpenStreetMap');a.id='osm';(v?.container||document.body).append(a)}
  a.hidden=!on;
 }
 function entornoRedraw(){draw();entornoAttribution()}

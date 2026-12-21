@@ -58,3 +58,21 @@ header,#bearing,#notice,.nc-norte-tipo,aside,.psv-tooltip,.psv-loader-container 
 .nc-poi{filter:drop-shadow(0 1px 2px #0007)}.nc-poi b{background:#2f3438d0;border-width:1.5px}
 .nc-hito span{background:#20252ab8;border-color:#ffffff40;font-weight:600}
 #osm{background:#0006;opacity:.85}
+
+/* Identidad NeuralCore del visor público: créditos, navegación y dos estilos de rótulos (Blanco predeterminado, Color). */
+.psv-navbar{background:linear-gradient(#0b0f1200,#0b0f12d0)}.psv-button:hover,.psv-button--hover-scale:hover{color:#00c3b7}
+#osm{position:absolute;right:12px;bottom:22px;z-index:100;font:10px/1.3 'Segoe UI',system-ui,sans-serif;color:#ffffffb8;background:none;padding:0;text-shadow:0 1px 2px #000;opacity:1}
+.nc-credito{position:absolute;right:12px;bottom:7px;z-index:100;font:400 10.5px/1.3 'Segoe UI',system-ui,sans-serif;letter-spacing:.05em;color:#ffffffd9;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap}
+.nc-credito b{font-weight:600;color:#00c3b7;padding:0;letter-spacing:.08em}
+html:not(.nc-color) .nc-via span,html:not(.nc-color) .nc-hito span{background:#fffffff0;color:#1b2125;border:0;text-shadow:none;box-shadow:0 1px 4px #0006}
+html:not(.nc-color) .nc-via i{background:#fffffff2}
+html:not(.nc-color) .nc-poi:not(.nc-py):not(.nc-dest) b{background:#fff;border:1.5px solid #fff}html:not(.nc-color) .nc-poi:not(.nc-py):not(.nc-dest) svg{fill:#1b2125}
+.nc-color .nc-via span,.nc-color .nc-hito span{background:#0d1b24f2;color:#fff;border:0;border-left:3px solid #00c3b7}
+.nc-color .nc-poi:not(.nc-py):not(.nc-dest) b{border:1.5px solid #fff;background:#00a89d}
+.nc-color .nc-c-educacion b,.nc-color .nc-c-universidad b{background:#2f5fc4}.nc-color .nc-c-salud b,.nc-color .nc-c-hospital b{background:#d43f5e}
+.nc-color .nc-c-comercio b,.nc-color .nc-c-supermercado b,.nc-color .nc-c-restaurante b{background:#e8741e}.nc-color .nc-c-combustible b{background:#b8432f}
+.nc-color .nc-c-construccion b,.nc-color .nc-c-obras b{background:#c99a06}.nc-color .nc-c-seguridad b{background:#a12a3a}.nc-color .nc-c-servicios b{background:#6c4bc0}
+.nc-color .nc-c-transporte b,.nc-color .nc-c-paradero b,.nc-color .nc-c-estacionamiento b{background:#1677b8}.nc-color .nc-c-parques b{background:#2e9a4a}
+.nc-color .nc-c-semaforo b,.nc-color .nc-c-interseccion b,.nc-color .nc-c-publico b{background:#55606e}.nc-color .nc-c-iglesia b{background:#7a52d6}
+.nc-estilo-btn svg{width:22px;height:22px}.nc-color .nc-estilo-btn{color:#00c3b7}
+@media(max-width:720px){.nc-credito{font-size:9px;bottom:5px;right:8px}#osm{font-size:9px;right:8px;bottom:19px}}

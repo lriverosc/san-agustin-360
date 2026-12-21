@@ -157,6 +157,9 @@ async function capture(){
  c.fillText($('bearing').textContent,12,copy.height-12);
  copy.toBlob(blob=>{const a=el('a');a.download='vista-360.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
 }
+// Estilo de rótulos del visor público: Blanco (predeterminado) o Color por categoría.
+function ncEstilo(){const c=document.documentElement.classList.toggle('nc-color');try{localStorage.setItem('nc.estiloRotulos',c?'color':'blanco')}catch{}}
+try{if(localStorage.getItem('nc.estiloRotulos')==='color')document.documentElement.classList.add('nc-color')}catch{}
 async function boot(){
  // Primera apertura de un proyecto: el servidor prepara las teselas aparte (202) y aquí se informa el tiempo.
  if(live&&!window.NC_DATOS){const t=Date.now();for(;;){const r=await fetch(api);if(r.status!==202){data=await r.json();if(!r.ok)throw Error(data.error||'No se pudo abrir la esfera');break}
@@ -171,7 +174,7 @@ async function boot(){
  levels();
  if(local)await localScene(data.scenes[0].key);
  v=new PhotoSphereViewer.Viewer({container:$('view'),...(local?{}:{adapter:PhotoSphereViewer.EquirectangularTilesAdapter}),
-  panorama:panorama(),navbar:['autorotate','zoom','fullscreen'],minFov:30,maxFov:90,
+  panorama:panorama(),navbar:['autorotate','zoom',{id:'nc-estilo',className:'nc-estilo-btn',title:'Estilo de rótulos: Blanco / Color',content:'<svg viewBox="0 0 24 24" width="100%" height="100%"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>',onClick:ncEstilo},'fullscreen'],minFov:30,maxFov:90,
   lang:{autorotate:'Giro automático',zoom:'Zoom',zoomIn:'Acercar',zoomOut:'Alejar',fullscreen:'Pantalla completa',loadError:'No se pudo cargar la vista'},
   plugins:[PhotoSphereViewer.MarkersPlugin]});
  markers=v.getPlugin(PhotoSphereViewer.MarkersPlugin);
@@ -179,7 +182,7 @@ async function boot(){
  // Panel y avisos dentro del contenedor del visor: siguen disponibles en pantalla completa. Sus eventos no deben girar la esfera.
  v.container.append(aside,$('notice'));
  for(const t of ['mousedown','mouseup','touchstart','touchend','click','wheel','dblclick','keydown'])aside.addEventListener(t,e=>e.stopPropagation());
- v.once('ready',()=>{if(typeof ncMarca==='function')marca=ncMarca(v,doc.marca,'marca/');home();compass();initEntorno();initLayers();if(typeof initHerramientas==='function')initHerramientas();message('');document.body.dataset.lista='si'});
+ v.once('ready',()=>{if(typeof ncMarca==='function')marca=ncMarca(v,doc.marca,'marca/');home();compass();initEntorno();initLayers();if(typeof initHerramientas==='function')initHerramientas();const cr=el('div');cr.className='nc-credito';cr.innerHTML='<b>NeuralCore</b> - Software - Luis Riveros 2027 ®';v.container.append(cr);message('');document.body.dataset.lista='si'});
  v.on('position-updated',compass);v.on('zoom-updated',compass);
  $('reset').onclick=home;$('snap').onclick=capture;$('info').onclick=info;
  $('scene').onchange=()=>{levels();change()};$('resolution').onchange=change;
